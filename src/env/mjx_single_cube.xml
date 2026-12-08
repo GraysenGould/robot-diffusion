@@ -1,0 +1,39 @@
+<mujoco model="so101 single cube">
+  <include file="mjx_scene.xml"/>
+
+  <size nuserdata="1"/>  <!-- userdata[0]: reached_box latch for reward -->
+
+  <worldbody>
+    <!-- 3cm x 3cm x 3cm cube (half-extents 0.015 m) resting on z=0 -->
+    <body name="small_box" pos="0.25 0 0.015">
+      <freejoint/>
+      <geom type="box" name="small_box" size="0.02 0.02 0.02" condim="3"
+       friction="1 .03 .003" rgba="0 1 0 1" contype="2" conaffinity="1" solref="0.01 1" solimp="0.99 0.995 0.002"/>
+    </body>
+    <body mocap="true" name="small_mocap_target">
+      <geom type="box" size="0.015 0.015 0.015" rgba="1 0 0 0.2" contype="0" conaffinity="0"/>
+    </body>
+    
+    <body name="large_box" pos="0.25 0.2 0.015">
+      <freejoint/>
+      <geom type="box" name="large_box" size="0.025 0.025 0.02" condim="3"
+       friction="1 .03 .003" rgba="0 1 0 1" contype="2" conaffinity="1" solref="0.01 1" solimp="0.99 0.995 0.002"/>
+    </body>
+    <body mocap="true" name="large_mocap_target">
+      <geom type="box" size="0.015 0.015 0.015" rgba="1 0 0 0.2" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <contact name="fixed_jaw_pad_floor_found"    geom1="fixed_jaw_pad"    geom2="floor" reduce="mindist" num="1" data="found"/>
+    <contact name="moving_jaw_pad_floor_found"   geom1="moving_jaw_pad"   geom2="floor" reduce="mindist" num="1" data="found"/>
+    <contact name="gripper_body_col_floor_found" geom1="gripper_body_col" geom2="floor" reduce="mindist" num="1" data="found"/>
+    <contact name="box_gripper_found"            geom1="box"              geom2="gripper_body_col" reduce="mindist" num="1" data="found"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home"
+      qpos="0.0 -0.4 0.4 0.9 0.0 0.6 0.25 0.0 0.015 1 0 0 0"
+      ctrl="0.0 -0.4 0.4 0.9 0.0 0.6"/>
+  </keyframe>
+</mujoco>
