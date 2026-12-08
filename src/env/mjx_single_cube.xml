@@ -1,24 +1,22 @@
 <mujoco model="so101 single cube">
   <include file="mjx_scene.xml"/>
 
-  <size nuserdata="1"/>  <!-- userdata[0]: reached_box latch for reward -->
+  <size nuserdata="1"/>
 
   <worldbody>
-    <!-- small cube: 4cm x 4cm x 4cm (half-extents 0.02 m), resting on the floor (z = half-height) -->
-    <body name="small_box" pos="0.25 0 0.02">
+    <body name="small_box" pos="0.25 0.2 0.5">
       <freejoint/>
       <geom type="box" name="small_box" size="0.02 0.02 0.02" condim="3"
-       friction="1 .03 .003" rgba="0.2 0.6 1 1" contype="2" conaffinity="1" solref="0.01 1" solimp="0.99 0.995 0.002"/>
+       friction="1 .03 .003" rgba="0.2 0.6 1 1" contype="2" conaffinity="3" solref="0.01 1" solimp="0.99 0.995 0.002"/>
     </body>
     <body mocap="true" name="small_mocap_target">
       <geom type="box" size="0.02 0.02 0.02" rgba="0.2 0.6 1 0.2" contype="0" conaffinity="0"/>
     </body>
 
-    <!-- large cube: 5cm x 5cm x 4cm (half-extents 0.025 0.025 0.02 m), resting on the floor -->
     <body name="large_box" pos="0.25 0.2 0.02">
       <freejoint/>
-      <geom type="box" name="large_box" size="0.025 0.025 0.02" condim="3"
-       friction="1 .03 .003" rgba="1 0.5 0 1" contype="2" conaffinity="1" solref="0.01 1" solimp="0.99 0.995 0.002"/>
+      <geom type="box" name="large_box" size="0.025 0.025 0.025" condim="3"
+       friction="1 .03 .003" rgba="1 0.5 0 1" contype="2" conaffinity="3" solref="0.01 1" solimp="0.99 0.995 0.002"/>
     </body>
     <body mocap="true" name="large_mocap_target">
       <geom type="box" size="0.025 0.025 0.02" rgba="1 0.5 0 0.2" contype="0" conaffinity="0"/>
@@ -35,7 +33,15 @@
 
   <keyframe>
     <key name="home"
-      qpos="0.0 -0.4 0.4 0.9 0.0 0.6   0.25 0.0 0.02 1 0 0 0   0.25 0.2 0.02 1 0 0 0"
+      qpos="0.0 -0.4 0.4 0.9 0.0 0.6   0.25 0.0 0.02 1 0 0 0   0.25 0.2 0.025 1 0 0 0"
+      ctrl="0.0 -0.4 0.4 0.9 0.0 0.6"/>
+
+    <key name="stacked"
+      qpos="0.0 -0.4 0.4 0.9 0.0 0.6   0.25 0.2 0.07 1 0 0 0   0.25 0.2 0.025 1 0 0 0"
+      ctrl="0.0 -0.4 0.4 0.9 0.0 0.6"/>
+
+    <key name="separated"
+      qpos="0.0 -0.4 0.4 0.9 0.0 0.6   0.25 0.0 0.02 1 0 0 0   0.25 0.2 0.025 1 0 0 0"
       ctrl="0.0 -0.4 0.4 0.9 0.0 0.6"/>
   </keyframe>
 </mujoco>

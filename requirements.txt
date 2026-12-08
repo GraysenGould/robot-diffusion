@@ -1,1 +1,4 @@
 mujoco
+numpy
+torch
+matplotlib

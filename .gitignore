@@ -3,3 +3,5 @@ data/
 results/
 *.pt.
 venv/
+*.pyc
+__pychache__/*
