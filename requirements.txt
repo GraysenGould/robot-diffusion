@@ -2,3 +2,7 @@ mujoco
 numpy
 torch
 matplotlib
+opencv-python-headless
+lerobot[feetech]>=0.7.0,<0.8; python_version >= "3.12"
+pygame
+scipy

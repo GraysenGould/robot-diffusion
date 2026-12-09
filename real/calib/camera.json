@@ -1,0 +1,16 @@
+{
+ "device": "/dev/video4",
+ "width": 1280,
+ "height": 720,
+ "fps": 30,
+ "fourcc": "MJPG",
+ "v4l2": {
+  "white_balance_automatic": 0,
+  "white_balance_temperature": 4000,
+  "exposure_dynamic_framerate": 0,
+  "power_line_frequency": 2,
+  "auto_exposure": 1,
+  "exposure_time_absolute": 250,
+  "gain": 60
+ }
+}

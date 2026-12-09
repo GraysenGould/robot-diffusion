@@ -1,0 +1,19 @@
+{
+ "sign": {
+  "shoulder_pan": 1,
+  "shoulder_lift": 1,
+  "elbow_flex": 1,
+  "wrist_flex": 1,
+  "wrist_roll": 1
+ },
+ "offset_deg": {
+  "shoulder_pan": -2.5587277476854955,
+  "shoulder_lift": -3.3318622500876414,
+  "elbow_flex": -3.5142990107261216,
+  "wrist_flex": -6.1380979290434965,
+  "wrist_roll": 0.0
+ },
+ "gripper_closed_rad": -0.17453,
+ "gripper_raw_on_small_cube": 1823.0,
+ "gripper_sign": 1
+}

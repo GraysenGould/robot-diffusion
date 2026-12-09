@@ -63,3 +63,21 @@ class DDPM(nn.Module):
             t = torch.full((shape[0],), k, device=cond.device, dtype=torch.long)
             x = self.p_sample(model, x, t, cond, generator)
         return x
+
+    @torch.no_grad()
+    def ddim_sample(self, model: nn.Module, shape, cond: Tensor, steps: int = 10, generator=None) -> Tensor:
+        x = torch.randn(shape, device=cond.device, generator=generator)
+        ks = torch.linspace(self.timesteps - 1, 0, steps).round().long().tolist()
+        for i, k in enumerate(ks):
+            t = torch.full((shape[0],), k, device=cond.device, dtype=torch.long)
+            eps = model(x, t, cond)
+            ab = self.alpha_bar[k]
+            x0 = (x - (1 - ab).sqrt() * eps) / ab.sqrt()
+            if self.clip_sample:
+                x0 = x0.clamp(-1, 1)
+                eps = (x - ab.sqrt() * x0) / (1 - ab).sqrt()
+            if i == len(ks) - 1:
+                return x0
+            ab_next = self.alpha_bar[ks[i + 1]]
+            x = ab_next.sqrt() * x0 + (1 - ab_next).sqrt() * eps
+        return x

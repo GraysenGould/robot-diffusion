@@ -32,8 +32,12 @@ class DiffusionPolicy(nn.Module):
         return self.ddpm.loss(self.model, self.action_norm.normalize(action), self._cond(obs))
 
     @torch.no_grad()
-    def predict_action(self, obs: Tensor, generator=None) -> Tensor:
-        a = self.ddpm.sample(self.model, (obs.shape[0], self.T_p, self.action_dim), self._cond(obs), generator)
+    def predict_action(self, obs: Tensor, generator=None, ddim_steps: int = 0) -> Tensor:
+        shape = (obs.shape[0], self.T_p, self.action_dim)
+        if ddim_steps:
+            a = self.ddpm.ddim_sample(self.model, shape, self._cond(obs), ddim_steps, generator)
+        else:
+            a = self.ddpm.sample(self.model, shape, self._cond(obs), generator)
         a = self.action_norm.unnormalize(a)
         start = self.T_o - 1
         return a[:, start:start + self.T_a]
